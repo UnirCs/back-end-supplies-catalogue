@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.0.5</version>
+		<version>4.2.0</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.unir.supplies</groupId>
@@ -15,7 +15,8 @@
 	<description>MS Catalogo de UNIR Supplies</description>
 	<properties>
 		<java.version>25</java.version>
-        <spring-cloud.version>2025.1.1</spring-cloud.version>
+        <spring-cloud.version>2026.0.0</spring-cloud.version>
+        <parsson.version>1.1.9</parsson.version>
 	</properties>
     <dependencyManagement>
         <dependencies>
@@ -45,10 +46,18 @@
 			<groupId>com.mysql</groupId>
 			<artifactId>mysql-connector-j</artifactId>
 		</dependency>
+		<!-- JSON Merge Patch (RFC 7396) vía JSON-P: sustituye a com.github.java-json-tools:json-patch,
+		     que está abandonado y sólo soporta Jackson 2. La versión la gestiona el jackson-bom de Spring Boot. -->
 		<dependency>
-			<groupId>com.github.java-json-tools</groupId>
-			<artifactId>json-patch</artifactId>
-			<version>1.13</version>
+			<groupId>tools.jackson.datatype</groupId>
+			<artifactId>jackson-datatype-jakarta-jsonp</artifactId>
+		</dependency>
+		<!-- Implementación de JSON-P requerida en runtime por Json.createMergePatch -->
+		<dependency>
+			<groupId>org.eclipse.parsson</groupId>
+			<artifactId>parsson</artifactId>
+			<version>${parsson.version}</version>
+			<scope>runtime</scope>
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
