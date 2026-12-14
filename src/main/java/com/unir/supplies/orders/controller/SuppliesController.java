@@ -3,7 +3,9 @@ package com.unir.supplies.orders.controller;
 import com.unir.supplies.orders.controller.model.WriteSupplyRequestDto;
 import com.unir.supplies.orders.controller.model.GetSuppliesResponseDto;
 import com.unir.supplies.orders.controller.model.GetSupplyResponseDto;
+import com.unir.supplies.orders.controller.model.ReserveStockRequestDto;
 import com.unir.supplies.orders.service.CreateSuppliesService;
+import com.unir.supplies.orders.service.ReserveStockService;
 import com.unir.supplies.orders.service.DeleteSuppliesService;
 import com.unir.supplies.orders.service.GetSuppliesService;
 import com.unir.supplies.orders.service.ModifySuppliesService;
@@ -21,6 +23,7 @@ public class SuppliesController {
     private final ModifySuppliesService modifySuppliesService;
     private final DeleteSuppliesService deleteSuppliesService;
     private final CreateSuppliesService createSuppliesService;
+    private final ReserveStockService reserveStockService;
 
     @GetMapping("supplies")
     public ResponseEntity<GetSuppliesResponseDto> getSupplies() {
@@ -49,6 +52,22 @@ public class SuppliesController {
             @PathVariable Long supplyId,
             @RequestBody String jsonPart) {
         return ResponseEntity.ok(modifySuppliesService.modifySupply(supplyId.intValue(), jsonPart));
+    }
+
+    @PostMapping("supplies/{supplyId}/reservations")
+    public ResponseEntity<Void> reserveStock(
+            @PathVariable Long supplyId,
+            @RequestBody ReserveStockRequestDto request) {
+        reserveStockService.reserveStock(supplyId.intValue(), request.quantity());
+        return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("supplies/{supplyId}/releases")
+    public ResponseEntity<Void> releaseStock(
+            @PathVariable Long supplyId,
+            @RequestBody ReserveStockRequestDto request) {
+        reserveStockService.releaseStock(supplyId.intValue(), request.quantity());
+        return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("supplies/{supplyId}")
